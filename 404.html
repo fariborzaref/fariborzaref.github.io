@@ -3,34 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Page not found · Fariborz Aref · Labs</title>
+  <title>Page not found · Dr. Aref’s Labs</title>
   <meta name="description" content="This page does not exist.">
   <meta name="author" content="Fariborz Aref">
   <meta name="robots" content="noindex">
   <base href="/">
-  <link rel="canonical" href="https://fariborzaref.github.io/404">
-
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Fariborz Aref · Labs">
-  <meta property="og:title" content="Page not found · Fariborz Aref · Labs">
-  <meta property="og:description" content="This page does not exist.">
-  <meta property="og:url" content="https://fariborzaref.github.io/404">
-  <meta property="og:image" content="https://fariborzaref.github.io/og-image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Page not found · Fariborz Aref · Labs">
-  <meta name="twitter:description" content="This page does not exist.">
-  <meta name="twitter:image" content="https://fariborzaref.github.io/og-image.png">
 
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#12100c">
+  <meta name="theme-color" content="#172d42">
   <link rel="icon" type="image/png" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="F. Aref Labs">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="labs.css?v=7">
+  <link rel="preload" href="source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="labs.css?v=13">
+  <link rel="stylesheet" href="editorial.css?v=13">
+  <script defer src="site.js?v=8"></script>
   <script src="labs.js?v=7"></script>
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S437KK8JX4"></script>
@@ -40,38 +29,22 @@
     gtag('js', new Date());
     gtag('config', 'G-S437KK8JX4');
   </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Page not found \u00b7 Fariborz Aref \u00b7 Labs",
-  "description": "This page does not exist.",
-  "url": "https://fariborzaref.github.io/404",
-  "author": {
-    "@type": "Person",
-    "@id": "https://fariborzaref.com/#fariborz-aref",
-    "name": "Fariborz Aref",
-    "url": "https://fariborzaref.com/"
-  }
-}
-  </script>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-
+<body class="labs courses-page">
+  <a class="skip-link" href="/404#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="./">Fariborz Aref<span>Labs</span></a>
+      <a class="brand" href="./">Dr. Aref’s Labs</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
         <span></span><span></span>
       </button>
       <nav class="nav" id="site-nav" aria-label="Primary">
         <ul>
-          <li><a href="./">Labs</a></li>
-          <li><a href="inequality">Inequality Lab</a></li>
+          <li><a href="./">Lab overview</a></li>
           <li><a href="methods">Methods Lab</a></li>
+          <li><a href="inequality">Inequality Lab</a></li>
           <li><a href="courses">Courses</a></li>
-          <li><a class="ext" href="https://fariborzaref.com/">Main site</a></li>
+          <li><a href="https://fariborzaref.com/">Main site</a></li>
         </ul>
       </nav>
       <button class="theme-toggle" type="button" aria-label="Switch to dark reading mode"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
@@ -79,13 +52,13 @@
   </header>
 
   <main id="main">
-
     <div class="wrap">
-      <section class="nf">
-        <p class="kicker">Error 404</p>
-        <h1>Page not <em>found</em></h1>
-        <p class="lead">The address may have changed, or the page may never have existed. Every demonstration is one step away.</p>
-        <div class="controls"><a class="btn" href="./">Labs home</a><a class="btn ghost" href="inequality">Inequality Lab</a><a class="btn ghost" href="methods">Methods Lab</a></div>
+      <section class="hero">
+        <div>
+          <h1>Page not found</h1>
+          <p class="lead">This address doesn’t match a page in the labs.</p>
+          <div class="hero-actions"><a class="btn" href="./">Lab overview</a><a class="btn ghost" href="courses">Find an exercise by course</a></div>
+        </div>
       </section>
     </div>
   </main>
@@ -94,15 +67,15 @@
     <div class="foot-inner rich">
       <div class="foot-grid">
         <div>
-          <p class="foot-brand">Inequality and <em>Method</em></p>
-          <p class="foot-lede">Interactive demonstrations in inequality and research method, built on published data and simulation.</p>
+          <p class="foot-brand">Sociology labs</p>
+          <p class="foot-lede">Classroom exercises on inequality and research methods by Fariborz Aref.</p>
         </div>
         <div>
           <span class="foot-label">The labs</span>
-          <ul><li><a href="inequality">Inequality Lab</a></li><li><a href="methods">Methods Lab</a></li><li><a href="courses">Courses</a></li><li><a href="./#cite">How to cite</a></li></ul>
+          <ul><li><a href="methods">Methods Lab</a></li><li><a href="inequality">Inequality Lab</a></li><li><a href="courses">Courses</a></li><li><a href="./#cite">How to cite</a></li></ul>
         </div>
         <div>
-          <span class="foot-label">Elsewhere</span>
+          <span class="foot-label">Profiles</span>
           <ul><li><a href="https://fariborzaref.com/">fariborzaref.com</a></li><li><a href="https://orcid.org/0000-0001-6622-1824">ORCID</a></li><li><a href="https://github.com/fariborzaref">GitHub</a></li></ul>
         </div>
       </div>
@@ -113,16 +86,7 @@
   </footer>
 
   <script>
-    (function () {
-      var t = document.querySelector('.nav-toggle'), n = document.getElementById('site-nav');
-      if (!t || !n) return;
-      function set(o) { t.setAttribute('aria-expanded', String(o)); n.classList.toggle('open', o); t.setAttribute('aria-label', o ? 'Close navigation' : 'Open navigation'); }
-      t.addEventListener('click', function (e) { e.preventDefault(); set(t.getAttribute('aria-expanded') !== 'true'); });
-      n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
-    })();
     if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
   </script>
-
 </body>
 </html>

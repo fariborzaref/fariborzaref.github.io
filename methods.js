@@ -1,4 +1,4 @@
-/* The Methods Lab: four demonstrations. */
+/* The Methods Lab: eight simulations. */
 (function () {
   var L = window.L;
 
@@ -45,9 +45,10 @@
     function render() {
       draw();
       document.getElementById('simpson-legend').style.opacity = split ? 1 : 0.35;
+      var slopes = G.map(function (g) { return (g.fit.m).toFixed(4); });
       document.getElementById('simpson-readout').innerHTML = split
-        ? 'Within every group the slope is negative (about <b>' + (G[0].fit.m * 10).toFixed(3) + '</b> Gini points per 10 points of spending). Among societies facing the same pressure, those that spend more are <b>more equal</b>.'
-        : 'Pooled, the slope is positive (<b>+' + (pooled.m * 10).toFixed(3) + '</b> Gini points per 10 points of spending). Read naively, spending appears to raise inequality.';
+        ? 'Within the low, moderate and high pressure groups, a one percentage point difference in spending corresponds to Gini differences of <b>' + slopes.join(', ') + '</b>, respectively. All three slopes are negative.'
+        : 'In the pooled data, a one percentage point difference in spending as a share of GDP corresponds to <b>+' + (pooled.m).toFixed(4) + '</b> on the 0–1 Gini scale. Does that association hold within each group?';
     }
     L.seg(document.getElementById('simpson-seg'), function (v) { split = v === 'split'; render(); });
     render(); L.onResize(draw);
@@ -59,14 +60,15 @@
   (function () {
     var svg = document.getElementById('eco-chart'); if (!svg) return;
     var rand = L.rng(23);
-    var FP = [5, 9, 13, 17, 21, 25, 29, 33];
-    var states = FP.map(function (fp) {
-      var base = 82 + 0.42 * fp, people = [];
+    // Exactly 30 observations in each area. Derive both coordinates from the same records.
+    var states = [2, 3, 4, 5, 6, 7, 8, 10].map(function (count, index) {
+      var people = [], base = 81 + 1.9 * index;
       for (var i = 0; i < 30; i++) {
-        var imm = rand() < fp / 100 * 1.8;
-        var lit = Math.max(46, Math.min(99.5, base - (imm ? 14 : 0) + (rand() - 0.5) * 10));
-        people.push({ x: fp + (rand() - 0.5) * 2.6, y: lit, imm: imm });
+        var imm = i < count;
+        var score = base - (imm ? 14 : 0) + (rand() - 0.5) * 9;
+        people.push({ x: (imm ? 1 : 0) + (rand() - 0.5) * 0.3, y: score, imm: imm });
       }
+      var fp = 100 * people.filter(function (p) { return p.imm; }).length / people.length;
       var m = people.reduce(function (a, p) { return a + p.y; }, 0) / people.length;
       return { fp: fp, mean: m, people: people };
     });
@@ -83,11 +85,14 @@
       L.clear(svg);
       var nar = L.narrow(), W = nar ? 360 : 660, H = nar ? 340 : 380, mL = 46, mR = 14, mT = 14, mB = 44;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      var x = L.scale(2, 36, mL, W - mR), y = L.scale(50, 100, H - mB, mT);
-      [60, 70, 80, 90, 100].forEach(function (v) { L.el(svg, 'line', { x1: mL, y1: y(v), x2: W - mR, y2: y(v), class: 'grid' }); L.el(svg, 'text', { x: mL - 6, y: y(v) + 4, 'text-anchor': 'end' }, v + '%'); });
-      [5, 15, 25, 35].forEach(function (v) { L.el(svg, 'text', { x: x(v), y: H - mB + 18, 'text-anchor': 'middle' }, v + '%'); });
-      L.el(svg, 'text', { x: (mL + W - mR) / 2, y: H - 6, 'text-anchor': 'middle', class: 't-title' }, 'Foreign-born share of the state population');
-      L.el(svg, 'text', { x: mL, y: mT - 2, class: 't-title' }, 'Literacy');
+      var x = people ? L.scale(-0.4, 1.4, mL, W - mR) : L.scale(2, 36, mL, W - mR);
+      var y = L.scale(50, 101, H - mB, mT);
+      [60, 70, 80, 90, 100].forEach(function (v) { L.el(svg, 'line', { x1: mL, y1: y(v), x2: W - mR, y2: y(v), class: 'grid' }); L.el(svg, 'text', { x: mL - 6, y: y(v) + 4, 'text-anchor': 'end' }, v); });
+      if (people) {
+        ['Native-born', 'Foreign-born'].forEach(function (v, i) { L.el(svg, 'text', { x: x(i), y: H - mB + 18, 'text-anchor': 'middle' }, v); });
+      } else [5, 15, 25, 35].forEach(function (v) { L.el(svg, 'text', { x: x(v), y: H - mB + 18, 'text-anchor': 'middle' }, v + '%'); });
+      L.el(svg, 'text', { x: (mL + W - mR) / 2, y: H - 6, 'text-anchor': 'middle', class: 't-title' }, people ? 'Birthplace of each resident' : 'Foreign-born share of state population');
+      L.el(svg, 'text', { x: mL, y: mT - 2, class: 't-title' }, 'Literacy score (0–100)');
       if (!people) {
         L.el(svg, 'line', { x1: x(4), y1: y(fitAgg.m * 4 + fitAgg.b), x2: x(34), y2: y(fitAgg.m * 34 + fitAgg.b), stroke: 'var(--ink)', 'stroke-width': 2 });
         states.forEach(function (s) { L.el(svg, 'circle', { cx: x(s.fp), cy: y(s.mean), r: 7, fill: 'var(--ink)', stroke: 'var(--card)', 'stroke-width': 2 }); });
@@ -103,8 +108,8 @@
         ? '<span><i style="background:var(--c-blue)"></i>Native-born person</span><span><i style="background:var(--c-terra)"></i>Foreign-born person</span><span><i class="line" style="background:var(--ink-faint)"></i>group averages</span>'
         : '<span><i style="background:var(--ink)"></i>State average</span>';
       document.getElementById('eco-readout').innerHTML = people
-        ? 'Among individuals, being foreign-born goes with <b>lower</b> literacy (r = ' + rInd.toFixed(2) + '; averages ' + mNat.toFixed(0) + '% against ' + mImm.toFixed(0) + '%). The positive state-level pattern says nothing about persons.'
-        : 'Across states, a higher foreign-born share goes with <b>higher</b> literacy (r = +' + rAgg.toFixed(2) + '). The tempting inference concerns immigrants. The data describe states.';
+        ? 'In this simulation the mean score is <b>' + mNat.toFixed(1) + '</b> for native-born residents and <b>' + mImm.toFixed(1) + '</b> for foreign-born residents (r = ' + rInd.toFixed(2) + ', coded 0 and 1). Horizontal jitter separates points.'
+        : 'States with a larger foreign-born share have <b>higher</b> average scores (r = ' + rAgg.toFixed(2) + '). Switch to people to see whether the association changes direction.';
     }
     L.seg(document.getElementById('eco-seg'), function (v) { people = v === 'people'; render(); });
     render(); L.onResize(draw);
@@ -112,22 +117,36 @@
 
   /* ============================================================
      III. WHAT 95% CONFIDENCE MEANS (repeated sampling)
-     True population proportion is fixed; each sample yields a
-     Wald interval p-hat +/- z * sqrt(p-hat(1 - p-hat)/n).
+     Independent Bernoulli draws, Wilson score intervals, and exact
+     coverage at the known population share by binomial enumeration.
      ============================================================ */
   (function () {
     var svg = document.getElementById('ci-chart'); if (!svg) return;
     var TRUE = 0.40, MAXSHOW = 60;
     var rand = L.rng(Date.now() % 100000);
     var nSl = document.getElementById('ci-n'), nOut = document.getElementById('ci-nval');
-    var z = 1.96, level = 95;
+    var level = 95, z = L.PhiInv(0.975), coverage;
     var draws = [], total = 0, hits = 0;
+    function interval(n, k) {
+      var p = k / n, zz = z * z, den = 1 + zz / n;
+      var center = (p + zz / (2 * n)) / den;
+      var half = z * Math.sqrt((p * (1 - p) + zz / (4 * n)) / n) / den;
+      return { p: p, lo: k === 0 ? 0 : center - half, hi: k === n ? 1 : center + half };
+    }
+    function exactCoverage(n) {
+      // (1 - TRUE)^n remains representable for the slider's full range.
+      var mass = Math.pow(1 - TRUE, n), sum = 0;
+      for (var k = 0; k <= n; k++) {
+        var d = interval(n, k);
+        if (d.lo <= TRUE && TRUE <= d.hi) sum += mass;
+        mass *= (n - k) / (k + 1) * TRUE / (1 - TRUE);
+      }
+      return sum;
+    }
     function sample() {
       var n = +nSl.value, k = 0;
-      // binomial draw; normal approximation for speed when n is large
-      if (n <= 200) { for (var i = 0; i < n; i++) if (rand() < TRUE) k++; }
-      else { k = Math.round(n * TRUE + Math.sqrt(n * TRUE * (1 - TRUE)) * L.normal(rand)); k = Math.max(0, Math.min(n, k)); }
-      var p = k / n, se = Math.sqrt(p * (1 - p) / n), lo = p - z * se, hi = p + z * se;
+      for (var i = 0; i < n; i++) if (rand() < TRUE) k++;
+      var d = interval(n, k), p = d.p, lo = d.lo, hi = d.hi;
       var hit = lo <= TRUE && TRUE <= hi;
       draws.push({ p: p, lo: lo, hi: hi, hit: hit, n: n }); if (draws.length > MAXSHOW) draws.shift();
       total++; if (hit) hits++;
@@ -136,35 +155,49 @@
       L.clear(svg);
       var nar = L.narrow(), W = nar ? 360 : 660, rowH = nar ? 4.6 : 5.2, mT = 26, H = mT + MAXSHOW * rowH + 34, mL = 16, mR = 16;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      var x = L.scale(0.2, 0.6, mL, W - mR);
-      [0.2, 0.3, 0.4, 0.5, 0.6].forEach(function (v) { L.el(svg, 'line', { x1: x(v), y1: mT - 6, x2: x(v), y2: H - 26, class: 'grid' }); L.el(svg, 'text', { x: x(v), y: H - 10, 'text-anchor': 'middle' }, Math.round(v * 100) + '%'); });
+      var left = 0.2, right = 0.6;
+      draws.forEach(function (d) {
+        left = Math.min(left, Math.floor(10 * d.lo) / 10);
+        right = Math.max(right, Math.ceil(10 * d.hi) / 10);
+      });
+      var x = L.scale(left, right, mL + 3, W - mR - 3);
+      var ticks = [];
+      for (var tick = Math.round(left * 10); tick <= Math.round(right * 10); tick++) {
+        if (!nar || right - left < 0.8 || tick % 2 === 0) ticks.push(tick / 10);
+      }
+      ticks.forEach(function (v) { L.el(svg, 'line', { x1: x(v), y1: mT - 6, x2: x(v), y2: H - 26, class: 'grid' }); L.el(svg, 'text', { x: x(v), y: H - 10, 'text-anchor': 'middle' }, Math.round(v * 100) + '%'); });
       L.el(svg, 'line', { x1: x(TRUE), y1: mT - 10, x2: x(TRUE), y2: H - 26, stroke: 'var(--ink)', 'stroke-width': 1.6 });
       L.el(svg, 'text', { x: x(TRUE), y: 12, 'text-anchor': 'middle', class: 't-label' }, 'True value: 40%');
       draws.forEach(function (d, i) {
         var y = mT + (MAXSHOW - draws.length + i) * rowH + rowH / 2;
         var c = d.hit ? 'var(--c-blue)' : 'var(--c-terra)';
-        L.el(svg, 'line', { x1: x(Math.max(0.2, d.lo)), y1: y, x2: x(Math.min(0.6, d.hi)), y2: y, stroke: c, 'stroke-width': d.hit ? 1.6 : 2.4, opacity: d.hit ? 0.75 : 1 });
-        L.el(svg, 'circle', { cx: x(Math.max(0.2, Math.min(0.6, d.p))), cy: y, r: 1.8, fill: c });
+        L.el(svg, 'line', { x1: x(d.lo), y1: y, x2: x(d.hi), y2: y, stroke: c, 'stroke-width': d.hit ? 1.6 : 2.4, opacity: d.hit ? 0.75 : 1 });
+        L.el(svg, 'circle', { cx: x(d.p), cy: y, r: 1.8, fill: c });
       });
     }
     function stats() {
       document.getElementById('ci-total').textContent = L.fmt(total);
       document.getElementById('ci-cover').textContent = total ? (hits / total * 100).toFixed(1) + '%' : '–';
       var last = draws[draws.length - 1];
-      document.getElementById('ci-width').textContent = last ? '±' + ((last.hi - last.lo) / 2 * 100).toFixed(1) : '–';
-      document.getElementById('ci-readout').innerHTML = !total
-        ? 'Each line will be one survey of <b>' + nSl.value + '</b> people, with its ' + level + '% confidence interval. The true share in the population is 40%.'
-        : 'Of <b>' + L.fmt(total) + '</b> intervals, <b>' + L.fmt(hits) + '</b> contain the true value: ' + (hits / total * 100).toFixed(1) + '%. ' +
-          (last.hit ? 'The latest interval captured it.' : 'The latest interval <b>missed</b>, and nothing in that one sample signals the miss.');
+      document.getElementById('ci-width').textContent = last ? ((last.hi - last.lo) * 100).toFixed(1) : '–';
+      var info = 'At n = ' + nSl.value + ', the ' + level + '% Wilson interval covers 40% in <b>' + (100 * coverage).toFixed(2) + '%</b> of repeated samples in the long run.';
+      document.getElementById('ci-readout').innerHTML = !total ? info :
+        '<b>' + L.fmt(hits) + ' of ' + L.fmt(total) + '</b> intervals cover 40%. The latest spans ' + (100 * last.lo).toFixed(1) + '% to ' + (100 * last.hi).toFixed(1) + '% and ' + (last.hit ? 'includes' : 'misses') + ' the true value. ' + info;
     }
-    function reset() { draws = []; total = 0; hits = 0; draw(); stats(); }
-    document.getElementById('ci-one').addEventListener('click', function () { sample(); draw(); stats(); });
-    document.getElementById('ci-many').addEventListener('click', function () {
-      var i = 0; var iv = setInterval(function () { sample(); if (++i % 4 === 0 || i === 100) { draw(); stats(); } if (i >= 100) clearInterval(iv); }, 16);
-    });
+    function reset() {
+      draws = []; total = 0; hits = 0;
+      nOut.textContent = nSl.value;
+      coverage = exactCoverage(+nSl.value); draw(); stats();
+    }
+    function batch(size) {
+      for (var i = 0; i < size; i++) sample();
+      draw(); stats();
+    }
+    document.getElementById('ci-one').addEventListener('click', function () { batch(1); });
+    document.getElementById('ci-many').addEventListener('click', function () { batch(100); });
     document.getElementById('ci-reset').addEventListener('click', reset);
     nSl.addEventListener('input', function () { nOut.textContent = nSl.value; reset(); });
-    L.seg(document.getElementById('ci-seg'), function (v) { level = +v; z = { 80: 1.2816, 95: 1.96, 99: 2.5758 }[v]; reset(); });
+    L.seg(document.getElementById('ci-seg'), function (v) { level = +v; z = L.PhiInv(0.5 + level / 200); reset(); });
     reset(); L.onResize(draw);
   })();
 
@@ -177,8 +210,8 @@
   (function () {
     var grid = document.getElementById('fp-grid'); if (!grid) return;
     var N = 400, NP = 10, rand;
-    var PRED = ['age', 'income', 'church attendance', 'commute time', 'news use', 'union membership', 'trust in neighbours', 'hours online', 'birth order', 'home ownership'];
-    var SUB = ['everyone', 'women', 'men', 'under 40', 'over 40', 'urban', 'rural', 'graduates', 'non-graduates', 'parents'];
+    var PRED = Array.from({ length: NP }, function (_, i) { return 'Predictor ' + (i + 1); });
+    var SUB = ['everyone', 'group A', 'group B', 'group C', 'group D', 'group E', 'group F', 'group G', 'group H', 'group I'];
     var data, paths, done;
     function build() {
       rand = L.rng(Math.floor(Math.random() * 1e6));
@@ -195,27 +228,45 @@
       paths = order.slice(0, 20);
       done = [];
       grid.innerHTML = '';
-      for (var c = 0; c < 20; c++) { var d = document.createElement('div'); d.className = 'fp-cell'; grid.appendChild(d); }
+      for (var c = 0; c < 20; c++) { var d = document.createElement('div'); d.className = 'fp-cell'; d.setAttribute('role', 'listitem'); grid.appendChild(d); }
       document.getElementById('fp-p').textContent = 'p = –'; document.getElementById('fp-p').className = 'fp-p';
       document.getElementById('fp-what').textContent = 'No analysis run yet.';
       update();
     }
+    // With t = sqrt(df) tan(theta) the density is proportional to
+    // cos(theta)^(df-1). Integrate by parts, starting at exponent 0 or 1.
+    function studentP(t, df) {
+      var theta = Math.atan(Math.abs(t) / Math.sqrt(df));
+      var a = Math.sin(theta), b = Math.cos(theta), n = (df - 1) % 2;
+      var tail = n ? 1 - a : Math.PI / 2 - theta, norm = n ? 1 : Math.PI / 2;
+      for (n += 2; n < df; n += 2) {
+        tail = ((n - 1) * tail - a * Math.pow(b, n - 1)) / n;
+        norm *= (n - 1) / n;
+      }
+      return Math.max(0, Math.min(1, tail / norm));
+    }
+    function pLabel(p) {
+      if (p < 0.001) return '<.001';
+      if (p < 0.05 && p.toFixed(3) === '0.050') return '<.050';
+      return p.toFixed(3).replace(/^0/, '');
+    }
     function test(pi, si) {
       var pts = data.filter(function (r) { return r.s[si]; }).map(function (r) { return { x: r.x[pi], y: r.y }; });
       var n = pts.length, r = L.corr(pts), t = r * Math.sqrt((n - 2) / (1 - r * r));
-      return { n: n, r: r, p: 2 * (1 - L.Phi(Math.abs(t))) };
+      return { n: n, r: r, p: studentP(t, n - 2) };
     }
     function step() {
-      if (done.length >= 20) return;
+      if (done.length >= paths.length) return;
       var pth = paths[done.length], res = test(pth[0], pth[1]);
       res.label = PRED[pth[0]] + ', ' + SUB[pth[1]];
       done.push(res);
       var cell = grid.children[done.length - 1];
       cell.className = 'fp-cell ' + (res.p < 0.05 ? 'sig' : 'ns');
-      cell.textContent = res.p < 0.001 ? '<.001' : res.p.toFixed(2);
-      cell.title = res.label + ': p = ' + res.p.toFixed(3);
+      cell.textContent = pLabel(res.p);
+      cell.title = res.label + ', p ' + (pLabel(res.p)[0] === '<' ? '' : '= ') + pLabel(res.p);
+      cell.setAttribute('aria-label', cell.title);
       var pEl = document.getElementById('fp-p');
-      pEl.textContent = 'p = ' + res.p.toFixed(3); pEl.className = 'fp-p' + (res.p < 0.05 ? ' sig' : '');
+      pEl.textContent = (pLabel(res.p)[0] === '<' ? 'p ' : 'p = ') + pLabel(res.p); pEl.className = 'fp-p' + (res.p < 0.05 ? ' sig' : '');
       document.getElementById('fp-what').innerHTML = 'Analysis ' + done.length + ': <b>' + res.label + '</b> (n = ' + res.n + ', r = ' + res.r.toFixed(3) + ')';
       update();
     }
@@ -229,21 +280,20 @@
       document.getElementById('fp-readout').innerHTML = !done.length
         ? 'Every variable here is random noise. Nothing predicts the outcome. Run analyses and count how long it takes to find a "result."'
         : (sig
-          ? 'A "significant" finding appeared on analysis <b>' + (first + 1) + '</b>: ' + done[first].label + '. It is noise. A paper that reports only that analysis would look rigorous.'
-          : 'No false positive yet. Had these ' + done.length + ' tests been independent, the chance of at least one would already be about <b>' + fam.toFixed(0) + '%</b>.');
+          ? 'A "significant" finding appeared on analysis <b>' + (first + 1) + '</b>: ' + done[first].label + '. It is noise. Reporting only this test would hide the search that produced it.'
+          : 'No false positive. Had these ' + done.length + ' tests been independent, the chance of at least one would already be about <b>' + fam.toFixed(0) + '%</b>.');
       document.getElementById('fp-step').disabled = done.length >= 20;
       document.getElementById('fp-all').disabled = done.length >= 20;
     }
     document.getElementById('fp-step').addEventListener('click', step);
-    document.getElementById('fp-all').addEventListener('click', function () { var iv = setInterval(function () { if (done.length >= 20) { clearInterval(iv); return; } step(); }, 80); });
+    document.getElementById('fp-all').addEventListener('click', function () { while (done.length < paths.length) step(); });
     document.getElementById('fp-new').addEventListener('click', build);
     build();
   })();
   /* ============================================================
      V. BETWEEN AND WITHIN
-     Fixed effects and variance components from Aref (2024),
-     Comparative Sociology 23(2), Tables 1 to 5. The panel drawn
-     here is simulated from those estimates; random slopes omitted.
+     Aref (2024), Comparative Sociology, Tables 1–5. Simulate 27 paths. Decompose the
+     displayed observations directly, including period shifts and floors.
      ============================================================ */
   (function () {
     var svg = document.getElementById('icc-chart'); if (!svg) return;
@@ -274,15 +324,24 @@
       var o = O[key], data = sim(o);
       var grand = data.reduce(function (a, c) { return a + c.m; }, 0) / NC;
       var series = data.map(function (c) { return c.v.map(function (v) { return view === 'levels' ? v : v - c.m + grand; }); });
-      var all = []; data.forEach(function (c) { all = all.concat(c.v); });
+      var all = [], betweenSS = 0, withinSS = 0;
+      data.forEach(function (c) {
+        all = all.concat(c.v);
+        betweenSS += c.v.length * Math.pow(c.m - grand, 2);
+        c.v.forEach(function (v) { withinSS += Math.pow(v - c.m, 2); });
+      });
+      var gold = data[0].v.map(function (_, t) {
+        return data.reduce(function (sum, c) { return sum + c.v[t]; }, 0) / NC;
+      });
+      data.forEach(function (c) { all = all.concat(c.v.map(function (v) { return v - c.m + grand; })); });
       var lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), pad = (hi - lo) * 0.06;
       L.clear(svg);
-      var nar = L.narrow(), W = nar ? 360 : 660, H = nar ? 320 : 360, mL = 48, mR = 12, mT = 26, mB = 30;
+      var nar = L.narrow(), W = nar ? 360 : 660, H = nar ? 320 : 360, mL = 48, mR = 29, mT = 26, mB = 30;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      var x = L.scale(Y0, Y1, mL, W - mR), y = L.scale(lo - pad, hi + pad, H - mB, mT);
+      var x = L.scale(Y0 - 0.5, Y1 + 0.5, mL, W - mR), y = L.scale(lo - pad, hi + pad, H - mB, mT);
       [[2008, 2010, 'Great Recession'], [2020, 2021, 'Pandemic']].forEach(function (b) {
         L.el(svg, 'rect', { x: x(b[0] - 0.5), y: mT, width: x(b[1] + 0.5) - x(b[0] - 0.5), height: H - mB - mT, fill: 'var(--accent-soft)', opacity: 0.6 });
-        L.el(svg, 'text', { x: (x(b[0] - 0.5) + x(b[1] + 0.5)) / 2, y: mT - 8, 'text-anchor': 'middle' }, nar && b[2] === 'Great Recession' ? 'Recession' : b[2]);
+        L.el(svg, 'text', { x: (x(b[0] - 0.5) + x(b[1] + 0.5)) / 2, y: mT - 8, 'text-anchor': 'middle' }, nar ? (b[0] === 2008 ? '2008–10' : '2020–21') : b[2]);
       });
       for (var i = 0; i <= 4; i++) {
         var v = lo - pad + (hi - lo + 2 * pad) * i / 4;
@@ -293,16 +352,14 @@
       series.forEach(function (s) {
         L.el(svg, 'polyline', { points: s.map(function (v, k) { return x(Y0 + k) + ',' + y(v); }).join(' '), fill: 'none', stroke: 'var(--c-blue)', 'stroke-width': 1.1, opacity: 0.4 });
       });
-      var step = [];
-      for (var yy = Y0; yy <= Y1; yy++) { var fv = o.b + o.t[per(yy)]; step.push(x(yy - (yy === Y0 ? 0 : 0.5)) + ',' + y(fv)); step.push(x(yy + (yy === Y1 ? 0 : 0.5)) + ',' + y(fv)); }
-      L.el(svg, 'polyline', { points: step.join(' '), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.6 });
-      var icc = o.sc * o.sc / (o.sc * o.sc + o.sr * o.sr);
-      document.getElementById('icc-share').textContent = Math.round(icc * 100) + '%';
-      document.getElementById('icc-within').textContent = Math.round((1 - icc) * 100) + '%';
-      document.getElementById('icc-sds').textContent = o.sc + ' / ' + o.sr;
+      L.el(svg, 'polyline', { points: gold.map(function (v, i) { return x(Y0 + i) + ',' + y(v); }).join(' '), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.6 });
+      var share = Math.round(1000 * betweenSS / (betweenSS + withinSS)) / 10;
+      document.getElementById('icc-share').textContent = share.toFixed(1) + '%';
+      document.getElementById('icc-within').textContent = (100 - share).toFixed(1) + '%';
+      document.getElementById('icc-sds').textContent = grand.toFixed(o.d);
       document.getElementById('icc-readout').innerHTML = view === 'levels'
-        ? 'In the published model of the <b>' + o.w + '</b>, ' + Math.round(icc * 100) + '% of the variance lies <b>between countries</b>. The gold line shows the period effects; the blue lines show how far each country sits from it.'
-        : 'Remove each country’s own average and the lines collapse toward the gold line. What remains, ' + Math.round((1 - icc) * 100) + '% of the variance, is change <b>within countries</b> over time, the part that a recession or a pandemic can move.';
+        ? 'In this simulated panel, differences in country averages account for <b>' + share.toFixed(1) + '%</b> of the total variation in the ' + o.w + '. The gold line tracks the annual mean.'
+        : 'Every country now has the same long-run mean. The remaining variation in the ' + o.w + ' is <b>' + (100 - share).toFixed(1) + '%</b> of the original total. The annual mean is unchanged.';
     }
     L.seg(document.getElementById('icc-seg'), function (v) { key = v; draw(); });
     L.seg(document.getElementById('icc-view'), function (v) { view = v; draw(); });
@@ -311,8 +368,7 @@
 
   /* ============================================================
      VI. TWENTY YEARS ARE NOT TWENTY OBSERVATIONS
-     AR(1) working correlation of 0.957 for the Gini index:
-     Aref (2024), International Review of Economics 71, 401-420.
+     Aref (2024), International Review of Economics, Gini model. Effective size applies to the sample mean.
      ============================================================ */
   (function () {
     var svg = document.getElementById('ar-chart'); if (!svg) return;
@@ -332,23 +388,24 @@
       return { a: a, b: b, t: b / se };
     }
     function neff(rho) { var s = 0; for (var i = 0; i < N; i++) for (var j = 0; j < N; j++) s += Math.pow(rho, Math.abs(i - j)); return N * N / s; }
-    function fpr(rho) { var rand = L.rng(99), hit = 0, M = 600; for (var m = 0; m < M; m++) if (Math.abs(trend(series(rho, rand)).t) > 2.101) hit++; return hit / M; }
+    function fpr(rho) { var rand = L.rng(99), hit = 0, M = 600; for (var m = 0; m < M; m++) if (Math.abs(trend(series(rho, rand)).t) > 2.10092204024096) hit++; return hit / M; }
     function draw() {
       var rho = slider.value / 1000; out.textContent = rho.toFixed(3);
       var s = series(rho, L.rng(seed)), f = trend(s);
       L.clear(svg);
       var nar = L.narrow(), W = nar ? 360 : 660, H = nar ? 260 : 280, mL = 34, mR = 12, mT = 16, mB = 28;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      var x = L.scale(0, N - 1, mL, W - mR), y = L.scale(-3, 3, H - mB, mT);
+      var extent = Math.max(3, Math.ceil(Math.max.apply(null, s.concat([f.a, f.a + f.b * (N - 1)]).map(Math.abs))));
+      var x = L.scale(0, N - 1, mL, W - mR - 4), y = L.scale(-extent, extent, H - mB, mT);
       [-2, 0, 2].forEach(function (v) { L.el(svg, 'line', { x1: mL, y1: y(v), x2: W - mR, y2: y(v), class: 'grid' }); L.el(svg, 'text', { x: mL - 6, y: y(v) + 4, 'text-anchor': 'end' }, v); });
       [0, 4, 8, 12, 16, 19].forEach(function (i) { L.el(svg, 'text', { x: x(i), y: H - 10, 'text-anchor': 'middle' }, 2002 + i); });
-      L.el(svg, 'line', { x1: x(0), y1: y(f.a), x2: x(N - 1), y2: y(f.a + f.b * (N - 1)), stroke: Math.abs(f.t) > 2.101 ? 'var(--c-terra)' : 'var(--ink-faint)', 'stroke-width': 2, 'stroke-dasharray': '6 4' });
-      L.el(svg, 'polyline', { points: s.map(function (v, i) { return x(i) + ',' + y(Math.max(-3, Math.min(3, v))); }).join(' '), fill: 'none', stroke: 'var(--c-blue)', 'stroke-width': 1.8 });
-      s.forEach(function (v, i) { L.el(svg, 'circle', { cx: x(i), cy: y(Math.max(-3, Math.min(3, v))), r: 3.2, fill: 'var(--c-blue)' }); });
+      L.el(svg, 'line', { x1: x(0), y1: y(f.a), x2: x(N - 1), y2: y(f.a + f.b * (N - 1)), stroke: Math.abs(f.t) > 2.10092204024096 ? 'var(--c-terra)' : 'var(--ink-faint)', 'stroke-width': 2, 'stroke-dasharray': '6 4' });
+      L.el(svg, 'polyline', { points: s.map(function (v, i) { return x(i) + ',' + y(v); }).join(' '), fill: 'none', stroke: 'var(--c-blue)', 'stroke-width': 1.8 });
+      s.forEach(function (v, i) { L.el(svg, 'circle', { cx: x(i), cy: y(v), r: 3.2, fill: 'var(--c-blue)' }); });
       var ne = neff(rho), fp = fpr(rho);
-      document.getElementById('ar-neff').textContent = ne < 10 ? ne.toFixed(1) : Math.round(ne);
+      document.getElementById('ar-neff').textContent = ne.toFixed(1);
       document.getElementById('ar-fpr').textContent = Math.round(fp * 100) + '%';
-      document.getElementById('ar-readout').innerHTML = 'This series has <b>no trend</b>. At a year-to-year correlation of ' + rho.toFixed(3) + ', twenty annual values carry about as much information about the mean as <b>' + (ne < 10 ? ne.toFixed(1) : Math.round(ne)) + '</b> independent observations. An ordinary trend test calls pure persistence a significant trend in <b>' + Math.round(fp * 100) + '%</b> of simulated series, against the nominal 5%.' + (Math.abs(f.t) > 2.101 ? ' The dashed line above is one such false finding.' : '');
+      document.getElementById('ar-readout').innerHTML = 'The generating process has <b>no trend</b>. At a year-to-year correlation of ' + rho.toFixed(3) + ', twenty annual values carry about as much information about the mean as <b>' + (ne.toFixed(1)) + '</b> independent observations. An ordinary trend test reports a significant trend in <b>' + Math.round(fp * 100) + '%</b> of simulated series, against the nominal 5%.' + (Math.abs(f.t) > 2.10092204024096 ? ' The dashed line above is one such false finding.' : '');
     }
     slider.addEventListener('input', function () { document.querySelectorAll('#ar-seg button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); draw(); });
     L.seg(document.getElementById('ar-seg'), function (v) { slider.value = Math.round(parseFloat(v) * 1000); draw(); });
@@ -359,7 +416,7 @@
   /* ============================================================
      VII. TWENTY-SEVEN COUNTRIES, MANY VARIABLES
      Pure-noise predictors added one at a time to a regression
-     with 27 cases, the size of the OECD sample in Aref (2024).
+     with 27 cases, a small comparative sample.
      ============================================================ */
   (function () {
     var svg = document.getElementById('sn-chart'); if (!svg) return;
@@ -387,17 +444,19 @@
       L.clear(svg);
       var nar = L.narrow(), W = nar ? 360 : 660, H = nar ? 280 : 300, mL = 40, mR = 14, mT = 14, mB = 40;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      var x = L.scale(0, K, mL, W - mR), y = L.scale(-1, 1, H - mB, mT);
-      [-1, -0.5, 0, 0.5, 1].forEach(function (v) { L.el(svg, 'line', { x1: mL, y1: y(v), x2: W - mR, y2: y(v), class: v === 0 ? 'axis' : 'grid' }); L.el(svg, 'text', { x: mL - 6, y: y(v) + 4, 'text-anchor': 'end' }, v.toFixed(1)); });
+      var x = L.scale(0, K, mL, W - mR), lower = Math.min(-1, Math.floor(Math.min.apply(null, path.map(function (p) { return p.adj; }))));
+      var y = L.scale(lower, 1, H - mB, mT);
+      var ticks = lower === -1 ? [-1, -0.5, 0, 0.5, 1] : [lower, lower / 2, 0, 1];
+      ticks.forEach(function (v) { L.el(svg, 'line', { x1: mL, y1: y(v), x2: W - mR, y2: y(v), class: v === 0 ? 'axis' : 'grid' }); L.el(svg, 'text', { x: mL - 6, y: y(v) + 4, 'text-anchor': 'end' }, v.toFixed(1)); });
       [0, 4, 8, 12, 16, 20, 24].forEach(function (v) { L.el(svg, 'text', { x: x(v), y: H - mB + 16, 'text-anchor': 'middle' }, v); });
       L.el(svg, 'text', { x: (mL + W - mR) / 2, y: H - 6, 'text-anchor': 'middle', class: 't-title' }, 'Number of pure-noise control variables');
       L.el(svg, 'line', { x1: x(0), y1: y(0), x2: x(K), y2: y(K / (N - 1)), stroke: 'var(--ink-faint)', 'stroke-dasharray': '4 4' });
       L.el(svg, 'line', { x1: x(k), y1: mT, x2: x(k), y2: H - mB, stroke: 'var(--ink)', opacity: 0.25 });
       L.el(svg, 'polyline', { points: path.map(function (p) { return x(p.k) + ',' + y(p.r2); }).join(' '), fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2.4 });
-      L.el(svg, 'polyline', { points: path.map(function (p) { return x(p.k) + ',' + y(Math.max(-1, p.adj)); }).join(' '), fill: 'none', stroke: 'var(--c-blue)', 'stroke-width': 1.8 });
+      L.el(svg, 'polyline', { points: path.map(function (p) { return x(p.k) + ',' + y(p.adj); }).join(' '), fill: 'none', stroke: 'var(--c-blue)', 'stroke-width': 1.8 });
       var p = path[k];
       L.el(svg, 'circle', { cx: x(k), cy: y(p.r2), r: 5, fill: 'var(--accent)' });
-      L.el(svg, 'circle', { cx: x(k), cy: y(Math.max(-1, p.adj)), r: 4.5, fill: 'var(--c-blue)' });
+      L.el(svg, 'circle', { cx: x(k), cy: y(p.adj), r: 4.5, fill: 'var(--c-blue)' });
       document.getElementById('sn-r2').textContent = p.r2.toFixed(2);
       document.getElementById('sn-adj').textContent = p.adj.toFixed(2);
       document.getElementById('sn-df').textContent = N - k - 1;
@@ -433,28 +492,31 @@
       L.clear(svg);
       var nar = L.narrow(), W = nar ? 360 : 660, H = nar ? 340 : 380, mL = 40, mR = 14, mT = 16, mB = 44;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-      var x = L.scale(62, 74, mL, W - mR), y = L.scale(62, 74, H - mB, mT);
+      var x = L.scale(60, 76, mL, W - mR), y = L.scale(60, 76, H - mB, mT);
       [64, 66, 68, 70, 72].forEach(function (v) {
         L.el(svg, 'line', { x1: mL, y1: y(v), x2: W - mR, y2: y(v), class: 'grid' }); L.el(svg, 'text', { x: mL - 6, y: y(v) + 4, 'text-anchor': 'end' }, v);
         L.el(svg, 'text', { x: x(v), y: H - mB + 18, 'text-anchor': 'middle' }, v);
       });
       L.el(svg, 'text', { x: (mL + W - mR) / 2, y: H - 6, 'text-anchor': 'middle', class: 't-title' }, 'Parent height, inches');
       L.el(svg, 'text', { x: mL, y: mT - 4, class: 't-title' }, 'Child height, inches');
-      L.el(svg, 'line', { x1: x(62), y1: y(62), x2: x(74), y2: y(74), stroke: 'var(--ink-faint)', 'stroke-dasharray': '4 4' });
-      L.el(svg, 'line', { x1: x(62), y1: y(MEAN + b * (62 - MEAN)), x2: x(74), y2: y(MEAN + b * (74 - MEAN)), stroke: 'var(--accent)', 'stroke-width': 2 });
+      L.el(svg, 'line', { x1: x(60), y1: y(60), x2: x(76), y2: y(76), stroke: 'var(--ink-faint)', 'stroke-dasharray': '4 4' });
+      L.el(svg, 'line', { x1: x(60), y1: y(MEAN + b * (60 - MEAN)), x2: x(76), y2: y(MEAN + b * (76 - MEAN)), stroke: 'var(--accent)', 'stroke-width': 2 });
       pts.forEach(function (p) {
-        if (p.x < 62 || p.x > 74 || p.y < 62 || p.y > 74) return;
+        
         var on = inSel.has(p);
         L.el(svg, 'circle', { cx: x(p.x), cy: y(p.y), r: on ? 3.4 : 2.6, fill: on ? 'var(--c-terra)' : 'var(--c-stone)', opacity: on ? 0.95 : 0.45 });
       });
-      L.el(svg, 'line', { x1: x(mx), y1: y(62), x2: x(mx), y2: y(74), stroke: 'var(--c-terra)', 'stroke-width': 1.2, opacity: 0.6 });
-      L.el(svg, 'line', { x1: x(62), y1: y(my), x2: x(74), y2: y(my), stroke: 'var(--c-blue)', 'stroke-width': 1.6 });
+      L.el(svg, 'line', { x1: x(mx), y1: y(60), x2: x(mx), y2: y(76), stroke: 'var(--c-terra)', 'stroke-width': 1.2, opacity: 0.6 });
+      L.el(svg, 'line', { x1: x(60), y1: y(my), x2: x(76), y2: y(my), stroke: 'var(--c-blue)', 'stroke-width': 1.6 });
       L.el(svg, 'circle', { cx: x(mx), cy: y(my), r: 6, fill: 'var(--c-blue)', stroke: 'var(--card)', 'stroke-width': 2 });
       var dp = mx - MEAN, dc = my - MEAN;
       document.getElementById('gal-par').textContent = (dp > 0 ? '+' : '') + dp.toFixed(1);
       document.getElementById('gal-chi').textContent = (dc > 0 ? '+' : '') + dc.toFixed(1);
-      document.getElementById('gal-closed').textContent = Math.round((1 - dc / dp) * 100) + '%';
-      document.getElementById('gal-readout').innerHTML = 'Parents in the ' + (group === 'tall' ? 'tallest' : 'shortest') + ' tenth stand <b>' + Math.abs(dp).toFixed(1) + ' inches</b> ' + (dp > 0 ? 'above' : 'below') + ' the average. Their children stand <b>' + Math.abs(dc).toFixed(1) + ' inches</b> ' + (dc > 0 ? 'above' : 'below') + ' it. ' + (b > 0.97 ? 'With a slope of 1, height passes in full and nothing regresses.' : 'No cause pulled them toward the middle; an imperfect link between generations is enough.');
+      document.getElementById('gal-closed').textContent = Math.round((1 - Math.abs(dc / dp)) * 100) + '%';
+      document.getElementById('gal-readout').innerHTML = 'For the ' + (group === 'tall' ? 'tallest' : 'shortest') +
+        ' tenth, the expected mean deviation of the children is <b>' + (b * dp).toFixed(2) + ' inches</b>. In these 40 families it is <b>' + dc.toFixed(2) +
+        ' inches</b>. ' + (b === 1 ? 'At a slope of 1 the two heights coincide in this model.' :
+        'The expected gap shrinks by ' + Math.round((1 - b) * 100) + '%. Sampling variation can shrink or widen the observed gap.');
     }
     slider.addEventListener('input', function () { draw(false); });
     L.seg(document.getElementById('gal-seg'), function (v) { group = v; draw(true); });

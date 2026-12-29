@@ -1,7 +1,7 @@
-/* Fariborz Aref · Labs: offline support.
+/* Dr. Aref’s Labs: offline support.
    Pages are fetched from the network first, so updates appear immediately;
    the cache is used only when the visitor is offline. */
-const CACHE = 'fa-labs-v8';
+const CACHE = 'fa-labs-v9';
 const ASSETS = [
   './',
   './index.html',
@@ -10,9 +10,13 @@ const ASSETS = [
   './courses.html',
   './404.html',
   './labs.css',
+  './editorial.css',
   './labs.js',
+  './site.js',
   './inequality.js',
   './methods.js',
+  './source-serif-4.woff2',
+  './source-sans-3.woff2',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',

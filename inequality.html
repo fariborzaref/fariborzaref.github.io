@@ -3,33 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>The Inequality Lab · Fariborz Aref</title>
-  <meta name="description" content="Seven interactive demonstrations on inequality built on published data: the birth lottery, the champagne glass, the Lorenz curve and Gini, redistribution by welfare regime, the Great Divergence, the mobility ladder, and the Great Gatsby curve.">
+  <title>Inequality Lab by Dr. Fariborz Aref</title>
+  <meta name="description" content="Seven exercises by Dr. Fariborz Aref use published data to compare income, wealth, redistribution, and mobility across countries.">
   <meta name="author" content="Fariborz Aref">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="https://fariborzaref.github.io/inequality">
+  <link rel="canonical" href="https://fariborzaref.com/inequality">
 
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Fariborz Aref · Labs">
-  <meta property="og:title" content="The Inequality Lab · Fariborz Aref">
-  <meta property="og:description" content="Seven interactive demonstrations on inequality built on published data: the birth lottery, the champagne glass, the Lorenz curve and Gini, redistribution by welfare regime, the Great Divergence, the mobility ladder, and the Great Gatsby curve.">
-  <meta property="og:url" content="https://fariborzaref.github.io/inequality">
+  <meta property="og:site_name" content="Dr. Aref’s Labs">
+  <meta property="og:title" content="Inequality Lab by Dr. Fariborz Aref">
+  <meta property="og:description" content="Seven exercises by Dr. Fariborz Aref use published data to compare income, wealth, redistribution, and mobility across countries.">
+  <meta property="og:url" content="https://fariborzaref.com/inequality">
   <meta property="og:image" content="https://fariborzaref.github.io/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="The Inequality Lab · Fariborz Aref">
-  <meta name="twitter:description" content="Seven interactive demonstrations on inequality built on published data: the birth lottery, the champagne glass, the Lorenz curve and Gini, redistribution by welfare regime, the Great Divergence, the mobility ladder, and the Great Gatsby curve.">
+  <meta name="twitter:title" content="Inequality Lab by Dr. Fariborz Aref">
+  <meta name="twitter:description" content="Seven exercises by Dr. Fariborz Aref use published data to compare income, wealth, redistribution, and mobility across countries.">
   <meta name="twitter:image" content="https://fariborzaref.github.io/og-image.png">
 
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#12100c">
+  <meta name="theme-color" content="#172d42">
   <link rel="icon" type="image/png" href="favicon-32.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="apple-mobile-web-app-title" content="F. Aref Labs">
+  <meta name="apple-mobile-web-app-title" content="Dr. Aref’s Labs">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="labs.css?v=7">
+  <link rel="preload" href="source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="labs.css?v=13">
+  <link rel="stylesheet" href="editorial.css?v=13">
+  <script defer src="site.js?v=8"></script>
   <script src="labs.js?v=7"></script>
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-S437KK8JX4"></script>
@@ -39,38 +40,36 @@
     gtag('js', new Date());
     gtag('config', 'G-S437KK8JX4');
   </script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "The Inequality Lab \u00b7 Fariborz Aref",
-  "description": "Seven interactive demonstrations on inequality built on published data: the birth lottery, the champagne glass, the Lorenz curve and Gini, redistribution by welfare regime, the Great Divergence, the mobility ladder, and the Great Gatsby curve.",
-  "url": "https://fariborzaref.github.io/inequality",
+  "name": "Inequality Lab by Dr. Fariborz Aref",
+  "description": "Seven exercises by Dr. Fariborz Aref use published data to compare income, wealth, redistribution, and mobility across countries.",
+  "url": "https://fariborzaref.com/inequality",
   "author": {
     "@type": "Person",
     "@id": "https://fariborzaref.com/#fariborz-aref",
     "name": "Fariborz Aref",
+    "honorificPrefix": "Dr.",
     "url": "https://fariborzaref.com/"
   }
-}
-  </script>
+}</script>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-
+<body class="labs inequality-page">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="./">Fariborz Aref<span>Labs</span></a>
+      <a class="brand" href="./">Dr. Aref’s Labs</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
         <span></span><span></span>
       </button>
       <nav class="nav" id="site-nav" aria-label="Primary">
         <ul>
-          <li><a href="./">Labs</a></li>
-          <li><a href="inequality" aria-current="page">Inequality Lab</a></li>
+          <li><a href="./">Lab overview</a></li>
           <li><a href="methods">Methods Lab</a></li>
+          <li><a href="inequality" aria-current="page">Inequality Lab</a></li>
           <li><a href="courses">Courses</a></li>
-          <li><a class="ext" href="https://fariborzaref.com/">Main site</a></li>
+          <li><a href="https://fariborzaref.com/">Main site</a></li>
         </ul>
       </nav>
       <button class="theme-toggle" type="button" aria-label="Switch to dark reading mode"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
@@ -81,27 +80,27 @@
 
     <div class="wrap">
       <section class="hero">
-        <p class="kicker">Vol. I &middot; The Inequality Lab</p>
-        <h1>The Distribution of <em>Advantage</em></h1>
-        <p class="lead">Seven demonstrations, each built on published data. They follow inequality from the circumstances of birth, through the measurement of income and wealth, to the policies that reshape it, the history that produced it, and its passage from one generation to the next.</p>
-        <p class="lead soft">Every figure is sourced at the foot of the page. Where a chart simplifies, the note beneath it says how.</p>
+        <h1>Inequality Lab</h1>
+        <p class="lab-byline">Created by <a href="https://fariborzaref.com/about" rel="author">Fariborz Aref</a></p>
+        <p class="lead">How do living conditions differ across countries? Start with the Birth Lottery, then compare how countries distribute wealth and how much advantage passes from parents to children.</p>
+        <p class="lead soft">The notes below each chart explain where the data come from and how the chart simplifies them.</p>
         <dl class="meta">
-          <div><dt>Demonstrations</dt><dd>Seven</dd></div>
-          <div><dt>Evidence</dt><dd>Published data</dd></div>
-          <div><dt>Length</dt><dd>One class session each</dd></div>
-          <div><dt>Companion</dt><dd><a href="methods">The Methods Lab &rarr;</a></dd></div>
+          <div><dt>Exercises</dt><dd>Seven</dd></div>
+          <div><dt>Evidence</dt><dd>Data and models</dd></div>
+          <div><dt>Class time</dt><dd>One session per exercise</dd></div>
+          <div><dt>Related lab</dt><dd><a href="methods">The Methods Lab</a></dd></div>
         </dl>
       </section>
 
       <nav class="index" aria-label="Contents">
         <div class="index-title">Contents</div>
         <ol>
-          <li><a href="#lottery"><span class="rn">I</span><span class="nm">The Birth Lottery</span><span class="ds">Where a life begins</span></a></li>
+          <li><a href="#lottery"><span class="rn">I</span><span class="nm">The Birth Lottery</span><span class="ds">Compare living conditions at birth</span></a></li>
           <li><a href="#glass"><span class="rn">II</span><span class="nm">The Champagne Glass</span><span class="ds">How world income and wealth are shared</span></a></li>
           <li><a href="#lorenz"><span class="rn">III</span><span class="nm">The Lorenz Curve and the Gini</span><span class="ds">How inequality is measured</span></a></li>
-          <li><a href="#redistribution"><span class="rn">IV</span><span class="nm">Redistribution by Welfare Regime</span><span class="ds">What states do to market inequality</span></a></li>
+          <li><a href="#redistribution"><span class="rn">IV</span><span class="nm">Redistribution by Welfare Regime</span><span class="ds">Market and disposable income</span></a></li>
           <li><a href="#divergence"><span class="rn">V</span><span class="nm">The Great Divergence</span><span class="ds">How the gap between regions formed</span></a></li>
-          <li><a href="#ladder"><span class="rn">VI</span><span class="nm">The Mobility Ladder</span><span class="ds">Where children land, given where parents stood</span></a></li>
+          <li><a href="#ladder"><span class="rn">VI</span><span class="nm">The Mobility Ladder</span><span class="ds">How parents’ and children’s incomes compare</span></a></li>
           <li><a href="#gatsby"><span class="rn">VII</span><span class="nm">The Great Gatsby Curve</span><span class="ds">Inequality and its persistence across generations</span></a></li>
         </ol>
       </nav>
@@ -109,14 +108,14 @@
       <section class="demo rv" id="lottery">
         <div class="demo-head">
           <div>
-            <span class="rn-label"><b>I.</b>Demonstration 1</span>
+            <span class="rn-label">Exercise 1</span>
             <h2>The Birth Lottery</h2>
-            <p class="lineage">Rawls asked us to choose principles of justice from behind a veil of ignorance, without knowing who we would be. Every person alive has already drawn a place of birth, and none chose it.</p>
+            <p class="lineage">Behind the “veil of ignorance” in John Rawls’s <i>A Theory of Justice</i> (1971), we choose principles of justice without knowing our place in society. What would you choose if you did not know where you would grow up?</p>
           </div>
-          <div><p class="intro">Press the button to be born at random into one of 25 countries that together hold about 70 percent of humanity. The draw is weighted by population, so each person in these countries has the same chance of being you. The bars compare the outcome with the population-weighted average of the sample, marked by the black tick.</p></div>
+          <div><p class="intro">Draw a country and compare its figures with the tick marks for the sample averages. We weight the 25 countries by their 2023 populations. The draw represents a random resident of the sample, regardless of birthplace or age.</p></div>
         </div>
         <div class="panel lottery" id="lottery-panel">
-          <div class="lot-kicker">You are born in</div>
+          <div class="lot-kicker">Sample country</div>
           <div class="lot-name" id="lot-name">&hellip;</div>
           <div class="lot-band" id="lot-band"></div>
           <div class="lot-bars" id="lot-bars">
@@ -126,30 +125,30 @@
               <div class="bar-ends"><span>50 years</span><span>86 years</span></div>
             </div>
             <div class="bar-row">
-              <div class="bar-top"><span>Income per person, PPP dollars</span><b id="v-gni"></b></div>
+              <div class="bar-top"><span>GNI per person, PPP dollars</span><b id="v-gni"></b></div>
               <div class="track"><div class="fill" id="f-gni" style="background:var(--accent)"></div><div class="tick-world" id="t-gni"></div></div>
               <div class="bar-ends"><span>$1,000</span><span>$125,000 (log scale)</span></div>
             </div>
             <div class="bar-row">
-              <div class="bar-top"><span>Mean years of schooling, adults</span><b id="v-sch"></b></div>
+              <div class="bar-top"><span>Mean schooling, ages 25+</span><b id="v-sch"></b></div>
               <div class="track"><div class="fill" id="f-sch" style="background:var(--c-green)"></div><div class="tick-world" id="t-sch"></div></div>
               <div class="bar-ends"><span>0 years</span><span>15 years</span></div>
             </div>
           </div>
           <p class="lot-take" id="lot-take"></p>
-          <div class="controls"><button class="btn" id="lot-go" type="button">Be born into the world</button></div>
+          <div class="controls"><button class="btn" id="lot-go" type="button">Draw a country</button></div>
           <div class="lot-tally" id="lot-tally"></div>
-          <p class="note" style="text-align:left"><span class="note-label">Data</span>Population: UN World Population Prospects, 2023. Income: World Bank GNI per capita, PPP (current international dollars), 2023. Life expectancy: UN DESA, 2023. Schooling: UNDP Human Development Report 2025, 2023 values. The 25 countries are a sample; the poorest and smallest countries are underrepresented.</p>
+          <p class="note" style="text-align:left"><span class="note-label">Data</span>The sample covers about 70.4% of the world’s population. We use 2023 values for <a href="https://data.worldbank.org/indicator/NY.GNP.PCAP.PP.CD">World Bank GNI per person</a> in current international dollars and <a href="https://hdr.undp.org/data-center/documentation-and-downloads">UNDP’s 2025 Human Development Report data</a> for population, life expectancy at birth and mean schooling among people aged 25 and older. All three benchmarks weight country means by total population. Birth rates play no role in the draw.</p>
         </div>
-        <p class="lesson">Life expectancy differs by thirty years and income by a factor of a hundred across these draws. All of it is settled before the person drawn has done anything.</p>
+        <p class="lesson">A national average describes the setting into which a person is born. It cannot tell us which opportunities that person will have.</p>
         <div class="demo-foot">
-          <p class="cite"><span class="note-label">Cite</span>Aref, F. (2026). The Birth Lottery. <i>The Inequality Lab</i>. https://fariborzaref.github.io/inequality#lottery</p>
+          <p class="cite"><span class="note-label">Cite</span>Aref, F. (2026). The Birth Lottery. <i>The Inequality Lab</i>. https://fariborzaref.com/inequality#lottery</p>
           <details class="teach">
             <summary>For instructors</summary>
             <p><b>Goal.</b> Separate the circumstances of birth from individual effort.</p>
-            <p><b>Ask the class to answer aloud.</b> Which matters more for life expectancy in this sample?</p>
-            <ol class="teach-opts"><li>Country of birth</li><li>Personal choices made as an adult</li><li>Both matter about equally</li></ol>
-            <p><b>Answer.</b> Country of birth. The thirty-year range in life expectancy appears before any choice is made.</p>
+            <p><b>Ask the class to answer aloud.</b> Can these national averages tell us whether country of birth matters more for longevity than individual choices?</p>
+            <ol class="teach-opts"><li>Yes</li><li>No</li></ol>
+            <p><b>Answer.</b> No. The data compare countries. They contain no individual histories with which to weigh the two explanations.</p>
           </details>
         </div>
       </section>
@@ -157,16 +156,16 @@
       <section class="demo rv" id="glass">
         <div class="demo-head">
           <div>
-            <span class="rn-label"><b>II.</b>Demonstration 2</span>
+            <span class="rn-label">Exercise 2</span>
             <h2>The Champagne Glass</h2>
-            <p class="lineage">The 1992 UNDP Human Development Report drew world income as a champagne glass: a wide bowl for the rich and a thin stem for everyone else. Three decades later the shape persists.</p>
+            <p class="lineage">The <a href="https://hdr.undp.org/content/human-development-report-1992">1992 Human Development Report</a> used a champagne glass to illustrate the distribution of world income. What happens to that shape when we look at wealth?</p>
           </div>
-          <div><p class="intro">Each bar is one tenth of the world's adults, from the poorest at the bottom to the richest at the top. Its width is that tenth's share of world income or wealth. Switch to wealth and the stem nearly disappears.</p></div>
+          <div><p class="intro">Each band represents a group of adults. Its height shows their share of the population. Its width shows the group’s average income or wealth relative to the world mean. The area gives the group’s share of the total.</p></div>
         </div>
         <div class="panel">
           <div class="panel-grid">
             <div>
-              <svg class="chart" id="glass-chart" role="img" aria-label="Shares of world income or wealth by decile"></svg>
+              <svg class="chart" id="glass-chart" role="img" aria-label="Global shares for the top 10%, middle 40% and bottom 50% of adults"></svg>
             </div>
             <div>
               <div class="controls" style="margin:0 0 1.4rem"><div class="seg" id="glass-seg" role="group" aria-label="Measure"><button type="button" data-v="income" aria-pressed="true">Income</button><button type="button" data-v="wealth" aria-pressed="false">Wealth</button></div></div>
@@ -178,11 +177,11 @@
               <p class="readout" id="glass-readout" style="margin-top:1.2rem"></p>
             </div>
           </div>
-          <p class="note"><span class="note-label">Data</span>World Inequality Report 2022, global shares for 2021 in purchasing power parity. The report publishes the bottom 50%, middle 40%, and top 10%. The split of each group into deciles is interpolated here; group totals match the report.</p>
+          <p class="note"><span class="note-label">Data</span><a href="https://wir2022.wid.world/www-site/uploads/2022/01/WorldInequalityReport2022_FullReport.pdf#page=12">World Inequality Report 2022, Figure 1</a>. The chart uses the three reported global groups for 2021 at purchasing power parity. Adults are ranked separately for income and net wealth.</p>
         </div>
-        <p class="lesson">An average describes almost no one in a distribution shaped like this. The world's mean income sits far above what most people receive.</p>
+        <p class="lesson">The bottom half of adults received 8.5% of global income and owned 2% of global wealth. What can households draw on when their earnings fall?</p>
         <div class="demo-foot">
-          <p class="cite"><span class="note-label">Cite</span>Aref, F. (2026). The Champagne Glass. <i>The Inequality Lab</i>. https://fariborzaref.github.io/inequality#glass</p>
+          <p class="cite"><span class="note-label">Cite</span>Aref, F. (2026). The Champagne Glass. <i>The Inequality Lab</i>. https://fariborzaref.com/inequality#glass</p>
           <details class="teach">
             <summary>For instructors</summary>
             <p><b>Goal.</b> Read a distribution through group shares.</p>
@@ -196,11 +195,11 @@
       <section class="demo rv" id="lorenz">
         <div class="demo-head">
           <div>
-            <span class="rn-label"><b>III.</b>Demonstration 3</span>
+            <span class="rn-label">Exercise 3</span>
             <h2>The Lorenz Curve and the Gini</h2>
-            <p class="lineage">Max Lorenz proposed his curve in 1905; Corrado Gini derived his coefficient from the same idea in 1912. Most published statements about inequality rest on these two tools.</p>
+            <p class="lineage">The <a href="https://www.jstor.org/stable/2276207">Lorenz curve (1905)</a> asks how much income the poorest fraction of a population receives. The Gini coefficient summarizes the distance between that curve and the line of equality.</p>
           </div>
-          <div><p class="intro">Line up everyone from poorest to richest and ask what share of total income the poorest p percent receive. Perfect equality gives the dashed diagonal. The further the curve sags, the larger the Gini. Move the slider, or pick a real country.</p></div>
+          <div><p class="intro">Start with the lowest incomes and read from left to right. Select a country or adjust the Gini. At the halfway mark, how much of total income does the lower half receive?</p></div>
         </div>
         <div class="panel">
           <div class="panel-grid">
@@ -211,16 +210,16 @@
               <div class="stats">
                 <div class="stat"><span class="stat-label" style="color:var(--c-blue)">Poorest half holds</span><span class="stat-val" id="lz-b50"></span></div>
                 <div class="stat"><span class="stat-label" style="color:var(--c-terra)">Richest tenth holds</span><span class="stat-val" id="lz-t10"></span></div>
-                <div class="stat"><span class="stat-label">Top-tenth person vs. bottom-half person</span><span class="stat-val" id="lz-ratio"></span></div>
+                <div class="stat"><span class="stat-label">Mean income ratio, top 10% to bottom 50%</span><span class="stat-val" id="lz-ratio"></span></div>
               </div>
               <p class="readout" id="lz-readout" style="margin-top:1.2rem"></p>
             </div>
           </div>
-          <p class="note"><span class="note-label">Method</span>The curve assumes a lognormal income distribution with the chosen Gini (&sigma; = &radic;2 &middot; &Phi;<sup>&minus;1</sup>((G+1)/2)). Real distributions have heavier top tails, so the top-tenth share is understated at high Gini values. Presets: OECD Income Distribution Database via Our World in Data, Gini of equivalised household income. Hover the chart to read any point.</p>
+          <p class="note"><span class="note-label">Model</span>The presets use Ginis of equivalised household income from the <a href="https://ourworldindata.org/grapher/inequality-of-incomes-before-and-after-taxes-and-transfers-scatter">OECD Income Distribution Database via Our World in Data</a>, rounded to three decimals. Only the Gini comes from the survey. We model shares with a lognormal distribution, using σ = √2 Φ<sup>−1</sup>((G + 1)/2) and L(p) = Φ(Φ<sup>−1</sup>(p) − σ). The ratio compares mean incomes within the two groups.</p>
         </div>
         <p class="lesson">A single number summarizes a whole curve. Two societies with the same Gini can still differ at the top or the bottom, which is why careful work reports shares as well.</p>
         <div class="demo-foot">
-          <p class="cite"><span class="note-label">Cite</span>Aref, F. (2026). The Lorenz Curve and the Gini. <i>The Inequality Lab</i>. https://fariborzaref.github.io/inequality#lorenz</p>
+          <p class="cite"><span class="note-label">Cite</span>Aref, F. (2026). The Lorenz Curve and the Gini. <i>The Inequality Lab</i>. https://fariborzaref.com/inequality#lorenz</p>
           <details class="teach">
             <summary>For instructors</summary>
             <p><b>Goal.</b> Connect the Gini coefficient to the shape of a distribution.</p>
@@ -234,11 +233,11 @@
       <section class="demo rv" id="redistribution">
         <div class="demo-head">
           <div>
-            <span class="rn-label"><b>IV.</b>Demonstration 4</span>
+            <span class="rn-label">Exercise 4</span>
             <h2>Redistribution by Welfare Regime</h2>
-            <p class="lineage">Esping-Andersen's <i>Three Worlds of Welfare Capitalism</i> (1990) sorted rich democracies into social democratic, conservative, and liberal regimes. Later work added southern European and East Asian types.</p>
+            <p class="lineage">Two countries can have similar inequality in market incomes yet differ substantially in how much households have to spend. Compare Finland and the United States, then look for another pair.</p>
           </div>
-          <div><p class="intro">Each row shows a country's Gini twice: for market income, before taxes and transfers (open circle), and for disposable income, after them (filled circle). The line between is what the state does. Hover a row for its figures.</p></div>
+          <div><p class="intro">Open circles show the market-income Gini. For Mexico, the starting measure is after taxes but before transfers. Filled circles show the disposable-income Gini. The line measures the absolute gap. The percentage measures the gap relative to the market-income Gini.</p></div>
         </div>
         <div class="panel">
           <div class="controls" style="margin:0 0 1.2rem;justify-content:space-between">
@@ -250,18 +249,18 @@
             <div class="stat"><span class="stat-label">Range of market-income Gini</span><span class="stat-val" id="rd-mrange"></span></div>
             <div class="stat"><span class="stat-label">Range of disposable-income Gini</span><span class="stat-val" id="rd-drange"></span></div>
           </div>
-          <p class="readout" id="redist-readout" style="margin-top:1.2rem">Market inequality varies within a narrow band across these countries. Final inequality varies far more, and the difference is made by taxes and transfers.</p>
-          <p class="note"><span class="note-label">Data</span>OECD Income Distribution Database, via Our World in Data: Gini of equivalised household income, total population, latest year available (2020 to 2023). Regime labels follow common usage in comparative research; the Netherlands and Ireland are frequently classed as hybrids. Public pensions count as transfers, so retirees have little market income; this raises the market-income Gini most where public pensions are large.</p>
+          <p class="readout" id="redist-readout" style="margin-top:1.2rem">Hover over or tap a country on the chart to see its year, both Gini values and the relative change.</p>
+          <p class="note"><span class="note-label">Data</span>The <a href="https://ourworldindata.org/grapher/inequality-of-incomes-before-and-after-taxes-and-transfers-scatter">OECD Income Distribution Database via Our World in Data</a> covers equivalised household incomes for the full population. The data come from the April 2026 release and cover selected years from 2020 to 2023. The <a href="https://www.oecd.org/en/publications/government-at-a-glance-2023_3d5c5d31-en/full-report/component-64.html">OECD notes an exception for Mexico</a>. Its gap covers transfers only. Percentages use unrounded inputs. Public pensions count as transfers. The six teaching groups adapt the welfare-state typology in Esping-Andersen’s <i>The Three Worlds of Welfare Capitalism</i> (1990) and include regional categories. Classifications vary.</p>
         </div>
-        <p class="lesson">Rich democracies begin with similar levels of market inequality and finish far apart. Much of the inequality people experience is a policy outcome.</p>
+        <p class="lesson">This accounting comparison includes the tax and transfer systems already in place. It cannot establish how people would work, save or retire under another system.</p>
         <div class="demo-foot">
-          <p class="cite"><span class="note-label">Cite</span>Aref, F. (2026). Redistribution by Welfare Regime. <i>The Inequality Lab</i>. https://fariborzaref.github.io/inequality#redistribution</p>
+          <p class="cite"><span class="note-label">Cite</span>Aref, F. (2026). Redistribution by Welfare Regime. <i>The Inequality Lab</i>. https://fariborzaref.com/inequality#redistribution</p>
           <details class="teach">
             <summary>For instructors</summary>
             <p><b>Goal.</b> Distinguish market inequality from inequality after taxes and transfers.</p>
-            <p><b>Ask the class to answer aloud.</b> The United States and Finland have similar market-income Gini values. The gap between them after redistribution comes mainly from</p>
-            <ol class="teach-opts"><li>differences in wages</li><li>taxes and transfers</li><li>population size</li></ol>
-            <p><b>Answer.</b> Taxes and transfers. Their market Gini values are close; their disposable-income values are far apart.</p>
+            <p><b>Ask the class to answer aloud.</b> Which pair has a similar market-income Gini in 2023 and a larger gap in disposable income?</p>
+            <ol class="teach-opts"><li>Finland and the United States</li><li>France and Austria</li></ol>
+            <p><b>Answer.</b> Finland and the United States. Their market-income Ginis differ by about 0.003. The gap in disposable-income Ginis is about 0.125.</p>
           </details>
         </div>
       </section>
@@ -269,11 +268,11 @@
       <section class="demo rv" id="divergence">
         <div class="demo-head">
           <div>
-            <span class="rn-label"><b>V.</b>Demonstration 5</span>
+            <span class="rn-label">Exercise 5</span>
             <h2>The Great Divergence</h2>
-            <p class="lineage">Kenneth Pomeranz gave the term its modern meaning in 2000. Around 1800 the richest and poorest regions of the world were separated by a factor of about three. Two centuries of uneven growth widened the gap.</p>
+            <p class="lineage">Why did economic growth accelerate in some regions long before others? Kenneth Pomeranz’s <i>The Great Divergence</i> (2000) asks how this disparity emerged. Historical estimates help us trace its scale.</p>
           </div>
-          <div><p class="intro">Drag through time to trace average income per person in seven world regions. The log scale shows growth rates as slopes; the linear scale shows the gap as people experience it.</p></div>
+          <div><p class="intro">Move the year slider to compare GDP per person in seven regions. Use the log scale to compare proportional growth and the linear scale to compare absolute gaps.</p></div>
         </div>
         <div class="panel">
           <div class="controls" style="margin:0 0 1rem;justify-content:space-between">
@@ -283,20 +282,20 @@
           <svg class="chart" id="div-chart" role="img" aria-label="GDP per capita by world region, 1820 to 2008"></svg>
           <div class="legend" id="div-list" style="margin-top:0.8rem"></div>
           <div class="stats" style="margin-top:1.2rem">
-            <div class="stat"><span class="stat-label">Richest region relative to poorest</span><span class="stat-val" id="div-ratio"></span></div>
+            <div class="stat"><span class="stat-label">Highest to lowest GDP per person</span><span class="stat-val" id="div-ratio"></span></div>
           </div>
           <p class="readout" id="div-readout" style="margin-top:1.2rem"></p>
-          <p class="note"><span class="note-label">Data</span>GDP per capita in 1990 international Geary-Khamis dollars, from A. Maddison, <i>Contours of the World Economy, 1&ndash;2030 AD</i> (2007), table A.7, for 1820, 1870, 1913, 1950, 1973, and 2008. Values between those years are interpolated on a log scale. Western offshoots are the United States, Canada, Australia, and New Zealand.</p>
+          <p class="note"><span class="note-label">Data</span><a href="https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-database-2010?lang=en">Maddison Database 2010</a>, in 1990 international Geary–Khamis dollars. Benchmarks are 1820, 1870, 1913, 1950, 1973 and 2008. Other years use log-linear interpolation. For Asia we subtract Japan’s GDP and population before dividing. Western offshoots comprise Australia, Canada, New Zealand and the United States. The ratio compares only the seven series shown.</p>
         </div>
-        <p class="lesson">The gap between rich and poor regions is largely a creation of the last two centuries. Since 1973, Asia's growth has narrowed it for a large share of humanity, while Africa's position has slipped further.</p>
+        <p class="lesson">The highest regional estimate was about 2.9 times the lowest in 1820 and 16.9 times the lowest in 2008. The gap did not widen in every period.</p>
         <div class="demo-foot">
-          <p class="cite"><span class="note-label">Cite</span>Aref, F. (2026). The Great Divergence. <i>The Inequality Lab</i>. https://fariborzaref.github.io/inequality#divergence</p>
+          <p class="cite"><span class="note-label">Cite</span>Aref, F. (2026). The Great Divergence. <i>The Inequality Lab</i>. https://fariborzaref.com/inequality#divergence</p>
           <details class="teach">
             <summary>For instructors</summary>
             <p><b>Goal.</b> Treat inequality between nations as a historical outcome.</p>
-            <p><b>Ask the class to answer aloud.</b> In 1820, average income in the richest region was about how many times that of the poorest?</p>
+            <p><b>Ask the class to answer aloud.</b> In 1820, what was the ratio of the highest regional GDP per person to the lowest?</p>
             <ol class="teach-opts"><li>About 3 times</li><li>About 20 times</li><li>About 100 times</li></ol>
-            <p><b>Answer.</b> About 3 times. The gap widened mostly after industrialization.</p>
+            <p><b>Answer.</b> About three times. Both figures are historical estimates.</p>
           </details>
         </div>
       </section>
@@ -304,16 +303,16 @@
       <section class="demo rv" id="ladder">
         <div class="demo-head">
           <div>
-            <span class="rn-label"><b>VI.</b>Demonstration 6</span>
+            <span class="rn-label">Exercise 6</span>
             <h2>The Mobility Ladder</h2>
-            <p class="lineage">Pitirim Sorokin&rsquo;s <i>Social Mobility</i> (1927) described society as a ladder that individuals climb and descend. Peter Blau and Otis Dudley Duncan&rsquo;s <i>The American Occupational Structure</i> (1967) turned the image into a table: where parents stood, and where their children ended up.</p>
+            <p class="lineage">How often do children move from the bottom of the income distribution to the top? A transition table follows children from each starting position and shows where they end up as adults.</p>
           </div>
-          <div><p class="intro">Each row is a fifth of parents, ranked by income; each cell shows where their children land. The rank-rank slope measures how strongly a parent&rsquo;s rank predicts a child&rsquo;s. Move it from zero, where origin does not matter, toward values measured in real countries.</p></div>
+          <div><p class="intro">The rows divide parents into five groups by income. Each cell shows the share of their children who reach a particular income group. Adjust the slope to change how closely children’s income ranks track their parents’ ranks.</p></div>
         </div>
         <div class="panel">
           <div class="controls" style="margin:0 0 1rem;justify-content:space-between">
             <div class="range-row"><label for="lad-r">Rank-rank slope <b id="lad-rval" style="font-family:var(--serif);font-size:1.3rem;color:var(--ink);font-weight:400"></b></label><input type="range" id="lad-r" min="0" max="900" value="341" step="1"></div>
-            <div class="seg" id="lad-presets" role="group" aria-label="Presets"><button type="button" data-v="0" aria-pressed="false">No link</button><button type="button" data-v="0.18" aria-pressed="false">Denmark</button><button type="button" data-v="0.341" aria-pressed="true">United States</button><button type="button" data-v="0.7" aria-pressed="false">Rigid</button></div>
+            <div class="seg" id="lad-presets" role="group" aria-label="Presets"><button type="button" data-v="0" aria-pressed="false">No link</button><button type="button" data-v="0.18" aria-pressed="false">Denmark</button><button type="button" data-v="0.341" aria-pressed="true">United States</button><button type="button" data-v="0.7" aria-pressed="false">Strong link</button></div>
           </div>
           <div class="panel-grid">
             <div><svg class="chart" id="ladder-chart" role="img" aria-label="Quintile transition matrix between parents and children"></svg></div>
@@ -326,15 +325,15 @@
               <p class="readout" id="lad-readout" style="margin-top:1.2rem"></p>
             </div>
           </div>
-          <p class="note"><span class="note-label">Method</span>Probabilities follow from a Gaussian copula with the chosen rank-rank slope. At 0.341, the slope for the United States in Chetty, Hendren, Kline and Saez (2014), the model gives 7.9% from the bottom to the top fifth and 35.8% remaining at the bottom; the published figures are 7.5% and 33.7%. At 0.180, the slope for Denmark, it gives 13.1% from bottom to top against a published 11.7% (Boserup, Kopczuk and Kreiner 2013).</p>
+          <p class="note"><span class="note-label">Model</span>A Gaussian copula converts a rank slope s to a correlation of 2 sin(πs/6). The national presets come from <a href="https://opportunityinsights.org/wp-content/uploads/2018/03/mobility_geo.pdf">Chetty, Hendren, Kline and Saez (2014), Figure II and Table II</a>. For the United States (0.341) the model gives 7.9% moving from bottom to top and 35.8% staying at the bottom. Observed values were 7.5% and 33.7%. For Denmark (0.180) the model gives 13.1% moving to the top, compared with 11.7% reported in the paper.</p>
         </div>
-        <p class="lesson">Mobility is a property of the link between generations. Even where that link is weakest among rich democracies, a child born at the bottom reaches the top far less often than the one in five that chance would give.</p>
+        <p class="lesson">A single slope summarizes an association. Different transition tables can share that slope, so the model need not reproduce each observed transition.</p>
         <div class="demo-foot">
-          <p class="cite"><span class="note-label">Cite</span>Aref, F. (2026). The Mobility Ladder. <i>The Inequality Lab</i>. https://fariborzaref.github.io/inequality#ladder</p>
+          <p class="cite"><span class="note-label">Cite</span>Aref, F. (2026). The Mobility Ladder. <i>The Inequality Lab</i>. https://fariborzaref.com/inequality#ladder</p>
           <details class="teach">
             <summary>For instructors</summary>
             <p><b>Goal.</b> Read a transition table and define perfect mobility.</p>
-            <p><b>Ask the class to answer aloud.</b> If parents&rsquo; income had no effect on children&rsquo;s, what share of children from the bottom fifth would reach the top fifth?</p>
+            <p><b>Ask the class to answer aloud.</b> If parents’ and children’s income ranks were independent, what share of children from the bottom fifth would reach the top fifth?</p>
             <ol class="teach-opts"><li>0%</li><li>7.5%</li><li>20%</li></ol>
             <p><b>Answer.</b> 20%. With no link, every origin sends one child in five to each fifth. The United States figure is 7.5%.</p>
           </details>
@@ -344,11 +343,11 @@
       <section class="demo rv" id="gatsby">
         <div class="demo-head">
           <div>
-            <span class="rn-label"><b>VII.</b>Demonstration 7</span>
+            <span class="rn-label">Exercise 7</span>
             <h2>The Great Gatsby Curve</h2>
-            <p class="lineage">Alan Krueger, then chair of the Council of Economic Advisers, named the curve in 2012, drawing on Miles Corak&rsquo;s estimates. Corak (2013) showed that countries with more inequality tend to show a stronger link between fathers&rsquo; and sons&rsquo; earnings.</p>
+            <p class="lineage">The Great Gatsby Curve relates income inequality to the persistence of earnings across generations. A higher elasticity means a larger fraction of the percentage gap in fathers’ earnings reappears, on average, in sons’ earnings.</p>
           </div>
-          <div><p class="intro">Each point is a country. The horizontal axis is income inequality; the vertical axis is the intergenerational earnings elasticity, the share of a father&rsquo;s earnings advantage that reappears, on average, in his son&rsquo;s. Hover a point for its values, then remove the most unequal case and see whether the pattern holds.</p></div>
+          <div><p class="intro">Each point represents one country. Compare the fitted line and Pearson correlation with and without Chile. What changes when a country near the edge of the chart is left out?</p></div>
         </div>
         <div class="panel">
           <div class="controls" style="margin:0 0 1.2rem;justify-content:space-between">
@@ -365,11 +364,11 @@
               <p class="readout" id="gat-readout" style="margin-top:1.2rem"></p>
             </div>
           </div>
-          <p class="note"><span class="note-label">Data</span>Earnings elasticities: Corak (2013), <i>Journal of Economic Perspectives</i> 27(3). Gini of disposable income: OECD Income Distribution Database via Our World in Data, latest year available (2020 to 2023), the same figures as in Demonstration IV. Corak pairs mobility with inequality in the parents&rsquo; generation, around 1985; recent values are used here, so the chart shows the association across countries, not its timing.</p>
+          <p class="note"><span class="note-label">Data</span>The 14 earnings elasticities are approximate values from <a href="https://milescorak.com/wp-content/uploads/2012/10/addresscslrn.pdf#page=31">Corak, Figure 6</a>. We pair them with later disposable-income Ginis (2020–23) from the <a href="https://ourworldindata.org/grapher/inequality-of-incomes-before-and-after-taxes-and-transfers-scatter">OECD Income Distribution Database via Our World in Data</a>. <a href="https://doi.org/10.1257/jep.27.3.79">Corak (2013), Figure 1</a>, uses earlier inequality measures. This comparison spans different cohorts and periods. Each country has equal weight.</p>
         </div>
-        <p class="lesson">Across rich democracies, societies with wider gaps tend to pass more of them to the next generation. Fourteen countries establish a pattern; they do not establish its cause.</p>
+        <p class="lesson">In this selection of countries, higher recent inequality tends to coincide with stronger earnings persistence in earlier cohorts. Which differences between countries might explain that association?</p>
         <div class="demo-foot">
-          <p class="cite"><span class="note-label">Cite</span>Aref, F. (2026). The Great Gatsby Curve. <i>The Inequality Lab</i>. https://fariborzaref.github.io/inequality#gatsby</p>
+          <p class="cite"><span class="note-label">Cite</span>Aref, F. (2026). The Great Gatsby Curve. <i>The Inequality Lab</i>. https://fariborzaref.com/inequality#gatsby</p>
           <details class="teach">
             <summary>For instructors</summary>
             <p><b>Goal.</b> Distinguish a cross-national association from a causal claim.</p>
@@ -381,9 +380,9 @@
       </section>
 
       <section class="closing rv">
-        <p class="coda">Place of birth, the shape of the distribution, the reach of the state, the long history of growth, and the inheritance of position each set limits on individual effort. <em>Sociology studies those limits.</em></p>
-        <a class="cross" href="methods"><span><small>Companion lab</small>The Methods Lab &rarr;</span></a>
-        <p class="sources">The note beneath each chart gives the source and year of every figure it uses.</p>
+        <p class="coda">If two countries have the same Gini coefficient, what else would you want to know before deciding where a child has a better chance of moving up?</p>
+        <a class="cross" href="methods"><span><small>Companion lab</small>The Methods Lab</span></a>
+        <p class="sources">The notes below each chart identify the data sources and modeling assumptions.</p>
       </section>
     </div>
   </main>
@@ -392,15 +391,15 @@
     <div class="foot-inner rich">
       <div class="foot-grid">
         <div>
-          <p class="foot-brand">Inequality and <em>Method</em></p>
-          <p class="foot-lede">Interactive demonstrations in inequality and research method, built on published data and simulation.</p>
+          <p class="foot-brand">Sociology labs</p>
+          <p class="foot-lede">Classroom exercises on inequality and research methods by Fariborz Aref.</p>
         </div>
         <div>
           <span class="foot-label">The labs</span>
-          <ul><li><a href="inequality">Inequality Lab</a></li><li><a href="methods">Methods Lab</a></li><li><a href="courses">Courses</a></li><li><a href="./#cite">How to cite</a></li></ul>
+          <ul><li><a href="methods">Methods Lab</a></li><li><a href="inequality">Inequality Lab</a></li><li><a href="courses">Courses</a></li><li><a href="./#cite">How to cite</a></li></ul>
         </div>
         <div>
-          <span class="foot-label">Elsewhere</span>
+          <span class="foot-label">Profiles</span>
           <ul><li><a href="https://fariborzaref.com/">fariborzaref.com</a></li><li><a href="https://orcid.org/0000-0001-6622-1824">ORCID</a></li><li><a href="https://github.com/fariborzaref">GitHub</a></li></ul>
         </div>
       </div>
@@ -410,18 +409,10 @@
     </div>
   </footer>
 
+  <script src="inequality.js?v=13"></script>
+
   <script>
-    (function () {
-      var t = document.querySelector('.nav-toggle'), n = document.getElementById('site-nav');
-      if (!t || !n) return;
-      function set(o) { t.setAttribute('aria-expanded', String(o)); n.classList.toggle('open', o); t.setAttribute('aria-label', o ? 'Close navigation' : 'Open navigation'); }
-      t.addEventListener('click', function (e) { e.preventDefault(); set(t.getAttribute('aria-expanded') !== 'true'); });
-      n.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
-    })();
     if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
   </script>
-  <script src="inequality.js?v=7"></script>
-
 </body>
 </html>

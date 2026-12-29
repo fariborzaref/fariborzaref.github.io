@@ -1,17 +1,24 @@
-# Fariborz Aref · Labs
+# Dr. Aref’s Labs
 
-**Inequality and Method.** Fifteen interactive demonstrations in inequality and research methods, published at https://fariborzaref.github.io/.
+Fifteen interactive sociology exercises on inequality and research methods, created by Fariborz Aref.
+
+The labs are published at **https://fariborzaref.com/lab**. This repository holds a matching copy, served at https://fariborzaref.github.io/.
 
 | Page | Contents |
 |---|---|
-| `index.html` | Labs home |
-| `inequality.html` | Birth lottery, champagne glass, Lorenz curve and Gini, redistribution by welfare regime, Great Divergence, mobility ladder, Great Gatsby curve |
-| `methods.html` | Simpson's paradox, ecological fallacy, confidence intervals, forking paths, between and within, persistence in panels, small-N overfitting, regression to the mean |
-| `courses.html` | Course catalog |
+| `methods.html` | Simpson’s paradox, the ecological fallacy, what 95% confidence means, the garden of forking paths, between and within, persistence in panels, twenty-seven countries and many variables, regression to the mean |
+| `inequality.html` | The birth lottery, the champagne glass, the Lorenz curve and the Gini, redistribution by welfare regime, the Great Divergence, the mobility ladder, the Great Gatsby curve |
+| `courses.html` | Exercises matched to courses |
+| `index.html` | Overview of both labs |
 
-All files sit at the top level: `labs.css` (design), `labs.js` (shared helpers), `inequality.js` and `methods.js` (the demonstrations).
-Data sources are listed at the foot of each lab page and in comments at the top of each demonstration's code.
+Notes below each chart name the data sources, estimates and assumptions, and say which exercises use simulation. Every exercise has a citation with a copy button.
 
-No build step. GitHub Pages serves the files as they are.
+## Files
 
-Every demonstration carries a citation line with a copy button. An optional dark reading mode is available from the moon icon in the header.
+`editorial.css` and `labs.css` set the design, `labs.js` and `site.js` hold shared functions, and `methods.js` and `inequality.js` run the exercises. There is no build step.
+
+The fonts are Source Serif 4 and Source Sans 3. Their license is in `FONT-LICENSE.txt`.
+
+## Cite
+
+Aref, F. (2026). *Interactive sociology labs* [Interactive website]. https://fariborzaref.com/lab
